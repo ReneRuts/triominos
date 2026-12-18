@@ -1,61 +1,147 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Triominos Score Site
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Een digitale en gebruiksvriendelijke score-app voor het bordspel Triominos. Geen gedoe meer met pen, papier en rekenfouten! Deze applicatie berekent automatisch de scores, houdt rekening met speciale bonussen (zoals een brug of zeshoek) en bewaart de statistieken in een handige ranking.
 
-## About Laravel
+## 🚀 Functies
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+* **Toernooien & Losse spellen:** Speel een snelle pot of start een toernooi met een doelscore (bijv. 400 punten).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **Automatische telling:** Vul de cijfers van de steen in en de app berekent direct de juiste waarde (optellen of vermenigvuldigen).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* **Bonussen & Straffen:** Ondersteuning voor brug- (+40) en zeshoek-bonussen (+50/60/70), plus automatische aftrek voor stenen bijnemen (-5) of passen (-10).
 
-## Learning Laravel
+* **Live meekijken:** Gasten kunnen zonder account live de tussenstand volgen via een unieke 8-cijferige spelcode.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+* **Vriendensysteem & Rankings:** Voeg vrienden toe, speel samen en bekijk wie de ultieme Triominos-kampioen is op het scorebord.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **Smart Cleanup:** Geautomatiseerde achtergrondtaken sluiten inactieve spellen af of ruimen ze netjes op.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 📸 Screenshots
 
-## Agentic Development
+*(Plaats hieronder je eigen afbeeldingen nadat je ze hebt gemaakt volgens de instructies)*
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Dashboard & Ranking
 
-```bash
-composer require laravel/boost --dev
+> **Hoe maak je deze screenshot?**
+>
+> 1. Log in met je account.
+>
+> 2. Ga naar het hoofdscherm (Dashboard) waar je actieve spellen en toernooien staan.
+>
+> 3. Zorg dat de ranking of je vriendenlijst mooi in beeld is.
+>
+> 4. Maak de screenshot en sla op als `dashboard.png`.
 
-php artisan boost:install
+### 2. Een nieuw spel instellen
+
+> **Hoe maak je deze screenshot?**
+>
+> 1. Klik in het menu op "Toernooi starten" of "Los spel starten".
+>
+> 2. Vink een paar vrienden aan als medespelers.
+>
+> 3. Vul de instellingen in (bijv. doelscore 400).
+>
+> 4. Maak de screenshot vlak voordat je op de start-knop klikt en sla op als `setup.png`.
+
+### 3. Scores invoeren & Bonussen
+
+> **Hoe maak je deze screenshot?**
+>
+> 1. Open een actief spel.
+>
+> 2. Selecteer een speler en vul drie cijfers in bij het score-veld (bijv. 5, 5, 5).
+>
+> 3. Vink "Zeshoek sluiten" of "Brug" aan.
+>
+> 4. Maak de screenshot terwijl het formulier open staat en de automatische berekening toont. Sla op als `scoring.png`.
+
+### 4. Live meekijken voor gasten
+
+> **Hoe maak je deze screenshot?**
+>
+> 1. Kopieer de Spel-ID van een lopend potje.
+>
+> 2. Open een Incognito-venster en ga naar de startpagina.
+>
+> 3. Vul de code in.
+>
+> 4. Maak een screenshot van het live-scorebord en sla op als `live-view.png`.
+
+## 💻 Lokaal installeren (met Laravel Herd)
+
+Wil je de code bekijken, aanpassen of lokaal draaien? Volg dan deze stappen. We gebruiken [Laravel Herd](https://herd.laravel.com/), de makkelijkste manier om Laravel applicaties lokaal te draaien op Windows of macOS.
+
+### Vereisten
+
+* **Laravel Herd** geïnstalleerd.
+
+* **Node.js** geïnstalleerd (voor de frontend assets).
+
+* **Git** geïnstalleerd.
+
+### Stappenplan
+
+**1. Clone het project**
+Open je terminal en navigeer naar de map waar Herd je projecten bewaart (meestal `~/Herd` op macOS of `C:\Users\<naam>\Herd` op Windows).
+
+```
+git clone https://github.com/ReneRuts/triominos.git
+cd triominos
+
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**2. Afhankelijkheden installeren**
+Installeer de benodigde PHP- en JavaScript-pakketten:
 
-## Contributing
+```
+composer install
+npm install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
 
-## Code of Conduct
+**3. Frontend compileren**
+Bouw de Tailwind CSS en Vite assets:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```
+npm run build
 
-## Security Vulnerabilities
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+*(Tip: gebruik `npm run dev` als je lokaal aanpassingen gaat doen aan de styling of scripts).*
 
-## License
+**4. Omgevingsvariabelen (.env) instellen**
+Kopieer het `.env.example` bestand naar `.env`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# triominos" 
-"# triominos" 
-"# triominos" 
+```
+cp .env.example .env
+
+```
+
+Genereer vervolgens de applicatiesleutel:
+
+```
+php artisan key:generate
+
+```
+
+**5. Database instellen**
+Standaard gebruikt dit project een SQLite database (`database/database.sqlite`), wat ideaal is voor lokale ontwikkeling. Zorg ervoor dat `DB_CONNECTION=sqlite` in je `.env` bestand staat.
+Voer daarna de migraties en seeders uit om de tabellen en test-data aan te maken:
+
+```
+php artisan migrate --seed
+
+```
+
+**6. De site bekijken!**
+Omdat je Laravel Herd gebruikt, hoef je geen server te starten. Jouw applicatie is direct bereikbaar in je browser via:
+👉 **http://triominos.test**
+
+*(Optioneel) Achtergrondtaken simuleren:*
+Dit project ruimt automatisch oude spellen op. Om deze cronjob lokaal te testen, kun je de scheduler handmatig laten meedraaien in een extra terminal-venster:
+
+```
+php artisan schedule:work
+
+```
